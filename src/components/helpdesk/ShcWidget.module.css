@@ -183,3 +183,13 @@
 .frame{display:block;width:100%;height:100%;border:0;background:#fff}
 .frameLoading{position:absolute;inset:0;display:grid;place-items:center;margin:0;font-size:13px;color:var(--shc-muted)}
 .expanded .tools a{width:40px;height:40px}
+
+/* Small window: plain white, matching the compact Ask SHC page inside it. */
+.root .panel:not(.expanded){border-radius:12px;border-color:#cfd6d9;box-shadow:0 14px 40px #10202838}
+.root .panel.short{height:min(506px,calc(100dvh - 126px))}
+.root .headerHidden{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);border:0}
+.root .headerHidden .tools{display:none}
+.root .launcher{background:#fff;color:#1d2326;border:1px solid #cfd6d9;border-radius:12px;box-shadow:0 2px 8px #1020281f}
+.root .launcher:hover{background:#eef8fb;border-color:#1abfe0}
+@media(max-width:500px){.root .panel.short{height:min(506px,calc(100dvh - 112px))}}
+@media(prefers-reduced-motion:reduce){.root .panel{transition:none}}
