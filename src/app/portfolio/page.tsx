@@ -17,7 +17,7 @@ export default function PortfolioPage() {
     <div className="page">
       <PageHeader
         title="Projects"
-        lede="Mechanical design, robotics and materials research. Select a project to explore."
+        lede="Mechanical design, robotics and materials research."
       />
       <section className="shell">
         <PortfolioSections />

@@ -2099,3 +2099,118 @@ body:has(.classic-home [data-departing]) .site-menu { opacity: 0; transition: op
   .page .portfolio-tabs a { padding-inline: .15rem; }
   .page .research-switcher a { text-align: center; }
 }
+
+/* Inner pages share the home sky, signature type and a sparse orbital heading. */
+.page:has(> .page-header) {
+  --line: rgb(190 215 250 / .2);
+  --accent-ink: #c6e1ff;
+  --ink-2: #c8d3e4;
+  --muted: #aabbd2;
+  --bg-2: #080e19;
+  --display-face: var(--font-serif-news), "Times New Roman", serif;
+  padding-top: clamp(7rem, 15svh, 10rem);
+}
+.page:has(> .page-header) > .shell { max-width: 1250px; }
+.page > .page-header {
+  position: relative;
+  isolation: isolate;
+  text-align: center;
+  padding-bottom: clamp(2rem, 4vw, 3.5rem);
+}
+.page > .page-header::before {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+  left: 50%;
+  top: clamp(2rem, 4vw, 3rem);
+  width: min(94%, 53rem);
+  height: clamp(9rem, 18vw, 13rem);
+  transform: translate(-50%,-50%) rotate(-6deg);
+  background: url(/assets/orbit.svg) center / 100% 100% no-repeat;
+  mask-image: linear-gradient(90deg, transparent, black 12%, #0008 28%, transparent 43% 57%, #0008 72%, black 88%, transparent);
+}
+.page > .page-header .page-title {
+  font: 400 clamp(3.15rem, 6.4vw, 5.8rem)/1.06 var(--display-face);
+  letter-spacing: -.038em;
+  color: white;
+}
+.page > .page-header .page-lede {
+  margin: 1rem auto 0;
+  font: 400 clamp(1.05rem, 1.55vw, 1.3rem)/1.5 var(--display-face);
+  color: var(--ink-2);
+  text-wrap: balance;
+}
+.page-header .page-header-rule {
+  margin-top: clamp(2rem, 4vw, 3.75rem);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.page-header-rule::before, .page-header-rule::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #bcd9ff55);
+}
+.page-header-rule::after { transform: scaleX(-1); }
+.page-header-rule span {
+  width: 12px;
+  height: 16px;
+  background: #e4efff;
+  clip-path: polygon(50% 0,60% 39%,100% 50%,60% 61%,50% 100%,40% 61%,0 50%,40% 39%);
+}
+.page-header .cv-top-download {
+  margin-top: 1.25rem;
+  font: 400 1rem/1.2 var(--display-face);
+  text-transform: none;
+  letter-spacing: 0;
+  padding: .8rem 1.25rem;
+  border-radius: 2rem;
+}
+.page .portfolio-tabs { justify-content: center; margin-bottom: 3rem; }
+.page .portfolio-tabs a, .page .research-switcher a {
+  font-family: var(--display-face);
+  color: var(--ink-2);
+  border-color: transparent;
+}
+.page .portfolio-tabs a:is(:hover,[aria-current]), .page .research-switcher a:hover {
+  color: white;
+  border-color: #cedfff;
+  background: transparent;
+}
+.page .research-layout { display: block; }
+.page .research-layout .research-switcher {
+  position: static;
+  display: flex;
+  justify-content: center;
+  padding: 0;
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+.page .research-layout .research-switcher a[href] { padding-inline: .65rem; background: transparent; }
+.page .research-planet-section { padding-top: 0; }
+.page .cv-record .cv-group:first-child { padding-top: 0; }
+.page .cv-record .cv-entry + .cv-entry { border-top: 0; }
+.page .cv-record .cv-logo { background: transparent; padding: 0; object-fit: contain; }
+.page :is(.cv-group-head h2, .section-title, .research-planet-section > h2, .cv-what h3) {
+  font-family: var(--display-face);
+  font-weight: 400;
+  letter-spacing: -.025em;
+  color: white;
+}
+.page .about-lead-cols .about-introduction { font-family: var(--display-face); }
+.page .about-portrait img { border-radius: 50% 50% 2px 2px / 40% 40% 2px 2px; }
+.page .about-portrait figcaption { text-align: center; }
+.page.personal .page-header + .section { padding-top: 0; }
+.page.personal :is(.journey-map,.journey-card) {
+  border-color: var(--line);
+  background: rgb(4 9 20 / .68);
+  border-radius: 3px;
+}
+@media (max-width: 650px) {
+  .page:has(> .page-header) { padding-top: 6.5rem; }
+  .page > .page-header::before { width: 92%; top: 1.8rem; opacity: .8; }
+  .page .portfolio-tabs { margin-bottom: 2rem; }
+  .page .research-layout .research-switcher { gap: 1rem; }
+}
